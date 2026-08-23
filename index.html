@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار ما قبل الدراسة - المهارات الرقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #10192E;
+    --navy-2: #16213E;
+    --panel: #1C2841;
+    --teal: #00C2A8;
+    --teal-dim: rgba(0,194,168,0.15);
+    --ink: #EAF0F5;
+    --ink-dim: #93A2BC;
+    --danger: #E2574C;
+    --success: #2FB68C;
+    --line: rgba(234,240,245,0.1);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+    min-height:100vh;
+    font-family:'Tajawal', sans-serif;
+    color: var(--ink);
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding: 32px 16px;
+  }
+  .wrap{ width:100%; max-width: 480px; }
+  .brand{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-bottom: 22px;
+  }
+  .brand .dot{
+    width:10px;height:10px;border-radius:2px;
+    background: var(--teal);
+    transform: rotate(45deg);
+  }
+  .brand span{
+    font-size:13px;
+    letter-spacing:2px;
+    color: var(--ink-dim);
+    font-weight:700;
+  }
+  h1{
+    font-size: 24px;
+    font-weight:800;
+    text-align:center;
+    margin: 0 0 4px;
+  }
+  .subtitle{
+    text-align:center;
+    color: var(--ink-dim);
+    font-size:14px;
+    margin-bottom: 24px;
+  }
+  .panel{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.5);
+  }
+  .field{ margin-bottom: 16px; }
+  .field label{
+    display:block;
+    font-size:13px;
+    color: var(--ink-dim);
+    margin-bottom: 6px;
+    font-weight:700;
+  }
+  .field input, .field select{
+    width:100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: rgba(255,255,255,0.03);
+    color: var(--ink);
+    font-family:'Tajawal', sans-serif;
+    font-size:15px;
+  }
+  .field input:focus, .field select:focus{
+    outline: none;
+    border-color: var(--teal);
+  }
+  button.primary{
+    width:100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    background: var(--teal);
+    color: #06231D;
+    font-family:'Tajawal', sans-serif;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    margin-top: 6px;
+  }
+  button.primary:active{ opacity:0.85; }
+  button.ghost{
+    width:100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    color: var(--ink-dim);
+    font-family:'Tajawal', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    margin-top: 10px;
+  }
+  .progress-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom: 16px;
+    font-size:13px;
+    color: var(--ink-dim);
+    font-family:'JetBrains Mono', monospace;
+  }
+  .bar-track{
+    height:6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow:hidden;
+    margin-bottom: 22px;
+  }
+  .bar-fill{
+    height:100%;
+    background: var(--teal);
+    border-radius: 999px;
+    transition: width .3s ease;
+  }
+  .question-text{
+    font-size: 17px;
+    font-weight:700;
+    margin-bottom: 18px;
+    line-height:1.6;
+  }
+  .option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding: 13px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor:pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .option:hover{ border-color: rgba(0,194,168,0.4); }
+  .option.selected{
+    border-color: var(--teal);
+    background: var(--teal-dim);
+  }
+  .option .radio{
+    width:18px; height:18px;
+    border-radius:50%;
+    border: 2px solid var(--ink-dim);
+    flex-shrink:0;
+    position:relative;
+  }
+  .option.selected .radio{ border-color: var(--teal); }
+  .option.selected .radio::after{
+    content:'';
+    position:absolute;
+    inset:3px;
+    background: var(--teal);
+    border-radius:50%;
+  }
+  .result-score{
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 52px;
+    font-weight:700;
+    color: var(--teal);
+    margin: 10px 0 4px;
+  }
+  .result-sub{
+    text-align:center;
+    color: var(--ink-dim);
+    font-size:14px;
+    margin-bottom: 18px;
+  }
+  .result-name{
+    text-align:center;
+    font-size:16px;
+    font-weight:700;
+    margin-bottom: 4px;
+  }
+  table{
+    width:100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td{
+    padding: 9px 8px;
+    text-align:right;
+    border-bottom: 1px solid var(--line);
+  }
+  th{
+    color: var(--ink-dim);
+    font-weight:700;
+    font-size:12px;
+  }
+  .table-wrap{
+    overflow-x:auto;
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+  .empty-note{
+    text-align:center;
+    color: var(--ink-dim);
+    font-size:14px;
+    padding: 20px 0;
+  }
+  .top-link{
+    text-align:center;
+    margin-top: 14px;
+  }
+  .top-link a{
+    color: var(--ink-dim);
+    font-size:12px;
+    text-decoration: underline;
+    cursor:pointer;
+  }
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+  .badge{
+    display:inline-block;
+    background: var(--teal-dim);
+    color: var(--teal);
+    font-size:11px;
+    font-weight:800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand"><div class="dot"></div><span>المهارات الرقمية</span></div>
+  <h1>اختبار ما قبل الدراسة</h1>
+  <div class="subtitle">المرحلة المتوسطة — الصفوف الأول والثاني والثالث</div>
+
+  <!-- التسجيل -->
+  <div class="screen active" id="screen-register">
+    <div class="panel">
+      <div class="field">
+        <label>اسم الطالب</label>
+        <input type="text" id="studentName" placeholder="اكتب الاسم الكامل">
+      </div>
+      <div class="field">
+        <label>الصف الدراسي</label>
+        <select id="studentGrade">
+          <option value="">اختر الصف</option>
+          <option value="الأول متوسط">الأول متوسط</option>
+          <option value="الثاني متوسط">الثاني متوسط</option>
+          <option value="الثالث متوسط">الثالث متوسط</option>
+        </select>
+      </div>
+      <button class="primary" id="startBtn">ابدأ الاختبار</button>
+    </div>
+    <div class="top-link"><a id="toAdminLogin">دخول المعلم لعرض النتائج</a></div>
+  </div>
+
+  <!-- الاختبار -->
+  <div class="screen" id="screen-quiz">
+    <div class="panel">
+      <div class="progress-row">
+        <span id="qCounter">١ / ٦</span>
+        <span id="qGradeLabel"></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+      <div class="question-text" id="questionText"></div>
+      <div id="optionsList"></div>
+      <button class="primary" id="nextBtn">التالي</button>
+    </div>
+  </div>
+
+  <!-- النتيجة -->
+  <div class="screen" id="screen-result">
+    <div class="panel">
+      <div style="text-align:center">
+        <span class="badge">تم حفظ النتيجة</span>
+      </div>
+      <div class="result-name" id="resultName"></div>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-sub" id="resultSub"></div>
+      <button class="ghost" id="restartBtn">اختبار طالب آخر</button>
+    </div>
+  </div>
+
+  <!-- دخول المعلم -->
+  <div class="screen" id="screen-admin-login">
+    <div class="panel">
+      <div class="field">
+        <label>رمز الدخول (للمعلم)</label>
+        <input type="password" id="pinInput" placeholder="أدخل الرمز">
+      </div>
+      <button class="primary" id="pinSubmit">دخول</button>
+      <div id="pinError" style="color:var(--danger); font-size:13px; text-align:center; margin-top:10px;"></div>
+    </div>
+    <div class="top-link"><a id="backFromAdminLogin">رجوع</a></div>
+  </div>
+
+  <!-- لوحة المعلم -->
+  <div class="screen" id="screen-admin-dashboard">
+    <div class="panel">
+      <div class="progress-row">
+        <span id="totalCount">٠ طالب</span>
+        <a style="cursor:pointer; color:var(--teal); font-weight:700; font-size:13px;" id="refreshBtn">تحديث ↻</a>
+      </div>
+      <div class="table-wrap" id="tableWrap">
+        <div class="empty-note">جاري التحميل...</div>
+      </div>
+      <button class="primary" id="exportBtn">تنزيل النتائج (CSV)</button>
+      <button class="ghost" id="backToStart">رجوع للصفحة الرئيسية</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const ADMIN_PIN = "2580";
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbx515wwA5sslHnkgfp06BZTH_JqxXfMWFS3SUG6bey0iq-MeUNN4KG3ckllvhc2cl2F6A/exec";
+
+  const QUESTIONS = {
+    "الأول متوسط": [
+      {q: "ما اسم الجهاز المستخدم للتأشير والنقر على الشاشة؟", options: ["الفأرة", "الطابعة", "السماعة", "الشاشة"], correct: 0},
+      {q: "أي مما يلي يُعد من مكونات الحاسب الأساسية؟", options: ["الكرسي", "المعالج", "الكتاب", "القلم"], correct: 1},
+      {q: "ما الغرض من كلمة المرور؟", options: ["تسريع الجهاز", "حماية الحساب", "تكبير الشاشة", "طباعة الملفات"], correct: 1},
+      {q: "أي من هذه امتدادات ملفات الصور؟", options: [".exe", ".mp3", ".jpg", ".docx"], correct: 2},
+      {q: "ماذا نسمي المكان الذي يحتوي الملفات المحذوفة مؤقتًا؟", options: ["المتصفح", "سلة المحذوفات", "لوحة التحكم", "قائمة ابدأ"], correct: 1},
+      {q: "أي البرامج التالية يُستخدم لكتابة المستندات النصية؟", options: ["Paint", "Calculator", "Word", "Media Player"], correct: 2}
+    ],
+    "الثاني متوسط": [
+      {q: "ما المقصود بالتصيّد الاحتيالي (Phishing)؟", options: ["لعبة إلكترونية", "محاولة خداع للحصول على بياناتك", "برنامج رسم", "نوع من الطابعات"], correct: 1},
+      {q: "أي امتداد يُستخدم لملفات جداول البيانات؟", options: [".pptx", ".mp4", ".xlsx", ".png"], correct: 2},
+      {q: "ما وظيفة محرك البحث؟", options: ["تشغيل الموسيقى", "البحث عن معلومات على الإنترنت", "طباعة المستندات", "تصميم الشعارات"], correct: 1},
+      {q: "ما أفضل ممارسة عند إنشاء كلمة مرور قوية؟", options: ["استخدام تاريخ الميلاد", "مزج حروف وأرقام ورموز", "استخدام 1234", "مشاركتها مع الأصدقاء"], correct: 1},
+      {q: "ماذا تُسمى النسخة الاحتياطية من الملفات؟", options: ["Update", "Format", "Backup", "Shortcut"], correct: 2},
+      {q: "أي مما يلي ممارسة آمنة عند التعامل مع البريد الإلكتروني؟", options: ["فتح أي رابط فورًا", "التحقق من المرسل قبل فتح الروابط", "مشاركة كلمة المرور في الرد", "تجاهل التحديثات"], correct: 1}
+    ],
+    "الثالث متوسط": [
+      {q: "ما المقصود بالخوارزمية (Algorithm)؟", options: ["نوع من الفيروسات", "سلسلة خطوات منطقية لحل مسألة", "جهاز تخزين", "برنامج رسومي"], correct: 1},
+      {q: "أي من التالي يُعد لغة برمجة؟", options: ["Excel", "Python", "Chrome", "Bluetooth"], correct: 1},
+      {q: "ما وظيفة الذكاء الاصطناعي بشكل عام؟", options: ["تخزين الملفات فقط", "محاكاة التفكير البشري لحل المهام", "طباعة المستندات", "شحن البطارية"], correct: 1},
+      {q: "ما المقصود بالخصوصية الرقمية؟", options: ["سرعة الإنترنت", "حماية بياناتك الشخصية على الإنترنت", "حجم الشاشة", "نوع لوحة المفاتيح"], correct: 1},
+      {q: "أي مما يلي يمثل مثالًا على الترميز الثنائي؟", options: ["ABCD", "0101", "#$%^", "12:30"], correct: 1},
+      {q: "ما الفرق بين البرمجيات الحرة والمدفوعة؟", options: ["لا فرق بينهما", "إحداها مجانية ومفتوحة المصدر والأخرى تحتاج ترخيص", "كلاهما مجاني دائمًا", "كلاهما يحتاج جهاز خاص"], correct: 1}
+    ]
+  };
+
+  const arabicDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function toArabicNum(n){ return String(n).split('').map(d => arabicDigits[+d] ?? d).join(''); }
+
+  let state = { name: "", grade: "", questions: [], index: 0, answers: [], selected: null };
+
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  document.getElementById('startBtn').addEventListener('click', () => {
+    const name = document.getElementById('studentName').value.trim();
+    const grade = document.getElementById('studentGrade').value;
+    if(!name || !grade){
+      alert('الرجاء إدخال الاسم واختيار الصف قبل البدء');
+      return;
+    }
+    state = { name, grade, questions: QUESTIONS[grade], index: 0, answers: [], selected: null };
+    document.getElementById('qGradeLabel').textContent = grade;
+    renderQuestion();
+    showScreen('screen-quiz');
+  });
+
+  function renderQuestion(){
+    const q = state.questions[state.index];
+    document.getElementById('qCounter').textContent = `${toArabicNum(state.index+1)} / ${toArabicNum(state.questions.length)}`;
+    document.getElementById('barFill').style.width = `${((state.index)/state.questions.length)*100}%`;
+    document.getElementById('questionText').textContent = q.q;
+    const list = document.getElementById('optionsList');
+    list.innerHTML = '';
+    state.selected = null;
+    q.options.forEach((opt, i) => {
+      const div = document.createElement('div');
+      div.className = 'option';
+      div.innerHTML = `<div class="radio"></div><div>${opt}</div>`;
+      div.addEventListener('click', () => {
+        state.selected = i;
+        [...list.children].forEach(c => c.classList.remove('selected'));
+        div.classList.add('selected');
+      });
+      list.appendChild(div);
+    });
+    document.getElementById('nextBtn').textContent = state.index === state.questions.length - 1 ? 'إنهاء الاختبار' : 'التالي';
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if(state.selected === null){
+      alert('الرجاء اختيار إجابة');
+      return;
+    }
+    state.answers.push(state.selected);
+    if(state.index < state.questions.length - 1){
+      state.index++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  async function finishQuiz(){
+    let correctCount = 0;
+    state.questions.forEach((q, i) => { if(state.answers[i] === q.correct) correctCount++; });
+    const total = state.questions.length;
+    const percent = Math.round((correctCount/total)*100);
+
+    document.getElementById('barFill').style.width = '100%';
+    document.getElementById('resultName').textContent = `${state.name} — ${state.grade}`;
+    document.getElementById('resultScore').textContent = `${toArabicNum(correctCount)} / ${toArabicNum(total)}`;
+    document.getElementById('resultSub').textContent = `النسبة: ${toArabicNum(percent)}٪`;
+    showScreen('screen-result');
+
+    const record = {
+      name: state.name,
+      grade: state.grade,
+      correct: correctCount,
+      total: total,
+      percent: percent,
+      date: new Date().toISOString()
+    };
+    const key = `submission:${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
+    try{
+      await window.storage.set(key, JSON.stringify(record), true);
+    }catch(e){
+      console.error('تعذر حفظ النتيجة محليًا', e);
+    }
+
+    try{
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify(record)
+      });
+    }catch(e){
+      console.error('تعذر إرسال النتيجة إلى Google Sheet', e);
+    }
+  }
+
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    document.getElementById('studentName').value = '';
+    document.getElementById('studentGrade').value = '';
+    showScreen('screen-register');
+  });
+
+  // ===== Admin =====
+  document.getElementById('toAdminLogin').addEventListener('click', () => showScreen('screen-admin-login'));
+  document.getElementById('backFromAdminLogin').addEventListener('click', () => showScreen('screen-register'));
+  document.getElementById('backToStart').addEventListener('click', () => showScreen('screen-register'));
+
+  document.getElementById('pinSubmit').addEventListener('click', () => {
+    const pin = document.getElementById('pinInput').value;
+    if(pin === ADMIN_PIN){
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').textContent = '';
+      showScreen('screen-admin-dashboard');
+      loadDashboard();
+    } else {
+      document.getElementById('pinError').textContent = 'رمز غير صحيح';
+    }
+  });
+
+  let dashboardData = [];
+
+  async function loadDashboard(){
+    document.getElementById('tableWrap').innerHTML = '<div class="empty-note">جاري التحميل...</div>';
+    try{
+      const listRes = await window.storage.list('submission:', true);
+      const keys = (listRes && listRes.keys) ? listRes.keys : [];
+      dashboardData = [];
+      for(const k of keys){
+        try{
+          const res = await window.storage.get(k, true);
+          if(res && res.value){
+            dashboardData.push(JSON.parse(res.value));
+          }
+        }catch(e){ /* skip unreadable key */ }
+      }
+      dashboardData.sort((a,b) => new Date(b.date) - new Date(a.date));
+      renderTable();
+    }catch(e){
+      document.getElementById('tableWrap').innerHTML = '<div class="empty-note">تعذر تحميل النتائج</div>';
+    }
+  }
+
+  function renderTable(){
+    document.getElementById('totalCount').textContent = `${toArabicNum(dashboardData.length)} طالب`;
+    const wrap = document.getElementById('tableWrap');
+    if(dashboardData.length === 0){
+      wrap.innerHTML = '<div class="empty-note">لا توجد نتائج بعد</div>';
+      return;
+    }
+    let html = '<table><thead><tr><th>الاسم</th><th>الصف</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th></tr></thead><tbody>';
+    dashboardData.forEach(r => {
+      const d = new Date(r.date);
+      const dateStr = d.toLocaleDateString('ar-SA');
+      html += `<tr><td>${r.name}</td><td>${r.grade}</td><td>${r.correct}/${r.total}</td><td>${r.percent}٪</td><td>${dateStr}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  }
+
+  document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    if(dashboardData.length === 0){
+      alert('لا توجد بيانات لتصديرها');
+      return;
+    }
+    let csv = '\uFEFFالاسم,الصف,الدرجة,النسبة,التاريخ\n';
+    dashboardData.forEach(r => {
+      const d = new Date(r.date);
+      csv += `"${r.name}","${r.grade}","${r.correct}/${r.total}","${r.percent}%","${d.toLocaleString('ar-SA')}"\n`;
+    });
+    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'نتائج_اختبار_المهارات_الرقمية.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+</script>
+</body>
+</html>
